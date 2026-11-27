@@ -1,0 +1,98 @@
+{
+  "split": "Carla-2Hz-val",
+  "frames": 360,
+  "voxels_per_frame": 640000,
+  "visible": {
+    "share_of_voxels": 0.5461731510416666,
+    "share_of_occupied": 0.3085954535776956,
+    "occupied_rate": 0.04570444987119739,
+    "class_mix": {
+      "car": 0.00973420245958789,
+      "vegetation": 0.1434703383715532,
+      "road": 0.4213072711371378,
+      "terrain": 0.2801318642340868,
+      "building": 0.1453563237976343
+    },
+    "share_of_occupied_by_distance": {
+      "0-10 m": 0.7326920030561431,
+      "10-20 m": 0.5623243265673762,
+      "20-30 m": 0.3086623194734276,
+      "30-40 m": 0.16930226263799966,
+      "40+ m": 0.18350191209545416
+    }
+  },
+  "occluded": {
+    "share_of_voxels": 0.4495517708333333,
+    "share_of_occupied": 0.6869755126937196,
+    "occupied_rate": 0.1236120627405801,
+    "class_mix": {
+      "car": 0.010470945338998837,
+      "vegetation": 0.34459355231954053,
+      "road": 0.14475019903020564,
+      "terrain": 0.31578792803405176,
+      "building": 0.1843973752772032
+    },
+    "share_of_occupied_by_distance": {
+      "0-10 m": 0.17835548031341633,
+      "10-20 m": 0.43767567343262376,
+      "20-30 m": 0.6913376805265724,
+      "30-40 m": 0.8306977373620004,
+      "40+ m": 0.8164980879045458
+    }
+  },
+  "unobserved": {
+    "share_of_voxels": 0.004275078125,
+    "share_of_occupied": 0.004429033728584821,
+    "occupied_rate": 0.08380390221913586,
+    "class_mix": {
+      "car": 0.016354715609667454,
+      "vegetation": 0.01889878248228239,
+      "road": 0.9181900781391968,
+      "terrain": 0.04338239748016234,
+      "building": 0.003174026288691017
+    },
+    "share_of_occupied_by_distance": {
+      "0-10 m": 0.08895251663044053,
+      "10-20 m": 0.0,
+      "20-30 m": 0.0,
+      "30-40 m": 0.0,
+      "40+ m": 0.0
+    }
+  },
+  "occluded_by_depth": {
+    "0-1 m": {
+      "share_of_occluded_occupied": 0.04175373709330219,
+      "occupied_rate": 0.497565629348337
+    },
+    "1-3 m": {
+      "share_of_occluded_occupied": 0.22425106025126426,
+      "occupied_rate": 0.40807145952480744
+    },
+    "3-10 m": {
+      "share_of_occluded_occupied": 0.2661292961762379,
+      "occupied_rate": 0.1412140462002501
+    },
+    "10+ m": {
+      "share_of_occluded_occupied": 0.4678659064791957,
+      "occupied_rate": 0.0839704890608764
+    }
+  },
+  "class_occupied_voxels": {
+    "other": 0,
+    "car": 191398,
+    "bicycle": 0,
+    "motorcycle": 0,
+    "pedestrian": 0,
+    "traffic cone": 0,
+    "vegetation": 5238657,
+    "road": 4352171,
+    "terrain": 5657861,
+    "building": 3197161
+  },
+  "uniocc_camera_mask": {
+    "agreement": 0.8353519618055556,
+    "visible_iou": 0.7056893394989426,
+    "only_ours_share": 0.15138498697916666,
+    "only_uniocc_share": 0.013263051215277778
+  }
+}

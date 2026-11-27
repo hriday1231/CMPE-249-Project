@@ -1,0 +1,537 @@
+{
+  "all": {
+    "voxels": 230400000,
+    "gt_occupied": 18637248,
+    "occupied_share": 0.08089083333333333,
+    "iou": 0.3085954535776956,
+    "precision": 1.0,
+    "recall": 0.3085954535776956,
+    "miou": 0.31060317575992047,
+    "class_iou": {
+      "car": 0.2925056688157661,
+      "vegetation": 0.1575119348336797,
+      "road": 0.5567552377882211,
+      "terrain": 0.28476167936964164,
+      "building": 0.2614813579922938
+    },
+    "class_recall": {
+      "car": 0.2925056688157661,
+      "vegetation": 0.1575119348336797,
+      "road": 0.5567552377882211,
+      "terrain": 0.28476167936964164,
+      "building": 0.2614813579922938
+    }
+  },
+  "hit_share": {
+    "visible": 1.0,
+    "occluded": 0.0,
+    "unobserved": 0.0
+  },
+  "visible": {
+    "voxels": 125838294,
+    "gt_occupied": 5751370,
+    "occupied_share": 0.04570444987119739,
+    "iou": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "miou": 1.0,
+    "class_iou": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    },
+    "class_recall": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    }
+  },
+  "occluded": {
+    "voxels": 103576728,
+    "gt_occupied": 12803333,
+    "occupied_share": 0.1236120627405801,
+    "iou": 0.0,
+    "precision": NaN,
+    "recall": 0.0,
+    "miou": 0.0,
+    "class_iou": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    },
+    "class_recall": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    }
+  },
+  "unobserved": {
+    "voxels": 984978,
+    "gt_occupied": 82545,
+    "occupied_share": 0.08380390221913586,
+    "iou": 0.0,
+    "precision": NaN,
+    "recall": 0.0,
+    "miou": 0.0,
+    "class_iou": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    },
+    "class_recall": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    }
+  },
+  "occluded 0-1 m": {
+    "voxels": 1074405,
+    "gt_occupied": 534587,
+    "occupied_share": 0.497565629348337,
+    "iou": 0.0,
+    "precision": NaN,
+    "recall": 0.0,
+    "miou": 0.0,
+    "class_iou": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    },
+    "class_recall": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    }
+  },
+  "occluded 1-3 m": {
+    "voxels": 7035927,
+    "gt_occupied": 2871161,
+    "occupied_share": 0.40807145952480744,
+    "iou": 0.0,
+    "precision": NaN,
+    "recall": 0.0,
+    "miou": 0.0,
+    "class_iou": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    },
+    "class_recall": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    }
+  },
+  "occluded 3-10 m": {
+    "voxels": 24128917,
+    "gt_occupied": 3407342,
+    "occupied_share": 0.1412140462002501,
+    "iou": 0.0,
+    "precision": NaN,
+    "recall": 0.0,
+    "miou": 0.0,
+    "class_iou": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    },
+    "class_recall": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    }
+  },
+  "occluded 10+ m": {
+    "voxels": 71337479,
+    "gt_occupied": 5990243,
+    "occupied_share": 0.0839704890608764,
+    "iou": 0.0,
+    "precision": NaN,
+    "recall": 0.0,
+    "miou": 0.0,
+    "class_iou": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    },
+    "class_recall": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    }
+  },
+  "all 0-10 m": {
+    "voxels": 11381760,
+    "gt_occupied": 927967,
+    "occupied_share": 0.08153106373706703,
+    "iou": 0.7326920030561431,
+    "precision": 1.0,
+    "recall": 0.7326920030561431,
+    "miou": 0.6690104456744322,
+    "class_iou": {
+      "car": 0.5252752630291168,
+      "vegetation": 0.409397170147834,
+      "road": 0.8161952975869746,
+      "terrain": 0.8799291965778346,
+      "building": 0.7142553010304011
+    },
+    "class_recall": {
+      "car": 0.5252752630291168,
+      "vegetation": 0.409397170147834,
+      "road": 0.8161952975869746,
+      "terrain": 0.8799291965778346,
+      "building": 0.7142553010304011
+    }
+  },
+  "visible 0-10 m": {
+    "voxels": 9815019,
+    "gt_occupied": 679914,
+    "occupied_share": 0.069272815467805,
+    "iou": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "miou": 1.0,
+    "class_iou": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    },
+    "class_recall": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    }
+  },
+  "occluded 0-10 m": {
+    "voxels": 581763,
+    "gt_occupied": 165508,
+    "occupied_share": 0.2844938574642939,
+    "iou": 0.0,
+    "precision": NaN,
+    "recall": 0.0,
+    "miou": 0.0,
+    "class_iou": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    },
+    "class_recall": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    }
+  },
+  "all 10-20 m": {
+    "voxels": 33891840,
+    "gt_occupied": 3277388,
+    "occupied_share": 0.09670138888888889,
+    "iou": 0.5623243265673762,
+    "precision": 1.0,
+    "recall": 0.5623243265673762,
+    "miou": 0.5452316087076757,
+    "class_iou": {
+      "car": 0.5119560956487652,
+      "vegetation": 0.2298094956290169,
+      "road": 0.9605252101821034,
+      "terrain": 0.6123323050586031,
+      "building": 0.4115349370198903
+    },
+    "class_recall": {
+      "car": 0.5119560956487652,
+      "vegetation": 0.2298094956290169,
+      "road": 0.9605252101821034,
+      "terrain": 0.6123323050586031,
+      "building": 0.4115349370198903
+    }
+  },
+  "visible 10-20 m": {
+    "voxels": 26286242,
+    "gt_occupied": 1842955,
+    "occupied_share": 0.07011101092350897,
+    "iou": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "miou": 1.0,
+    "class_iou": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    },
+    "class_recall": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    }
+  },
+  "occluded 10-20 m": {
+    "voxels": 7605598,
+    "gt_occupied": 1434433,
+    "occupied_share": 0.18860226375361938,
+    "iou": 0.0,
+    "precision": NaN,
+    "recall": 0.0,
+    "miou": 0.0,
+    "class_iou": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    },
+    "class_recall": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    }
+  },
+  "all 20-30 m": {
+    "voxels": 56632320,
+    "gt_occupied": 5345058,
+    "occupied_share": 0.09438175939110388,
+    "iou": 0.3086623194734276,
+    "precision": 1.0,
+    "recall": 0.3086623194734276,
+    "miou": 0.33171278044397334,
+    "class_iou": {
+      "car": 0.36984407038290973,
+      "vegetation": 0.14170865169255198,
+      "road": 0.6481352522768632,
+      "terrain": 0.28556729584408697,
+      "building": 0.21330863202345465
+    },
+    "class_recall": {
+      "car": 0.36984407038290973,
+      "vegetation": 0.14170865169255198,
+      "road": 0.6481352522768632,
+      "terrain": 0.28556729584408697,
+      "building": 0.21330863202345465
+    }
+  },
+  "visible 20-30 m": {
+    "voxels": 33895611,
+    "gt_occupied": 1649818,
+    "occupied_share": 0.04867349935069765,
+    "iou": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "miou": 1.0,
+    "class_iou": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    },
+    "class_recall": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    }
+  },
+  "occluded 20-30 m": {
+    "voxels": 22736709,
+    "gt_occupied": 3695240,
+    "occupied_share": 0.16252308106683339,
+    "iou": 0.0,
+    "precision": NaN,
+    "recall": 0.0,
+    "miou": 0.0,
+    "class_iou": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    },
+    "class_recall": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    }
+  },
+  "all 30-40 m": {
+    "voxels": 79119360,
+    "gt_occupied": 6251464,
+    "occupied_share": 0.07901307593994694,
+    "iou": 0.16930226263799966,
+    "precision": 1.0,
+    "recall": 0.16930226263799966,
+    "miou": 0.18221786293955322,
+    "class_iou": {
+      "car": 0.20192276034636025,
+      "vegetation": 0.10399259649425682,
+      "road": 0.28169677664769244,
+      "terrain": 0.14598816220928354,
+      "building": 0.177489019000173
+    },
+    "class_recall": {
+      "car": 0.20192276034636025,
+      "vegetation": 0.10399259649425682,
+      "road": 0.28169677664769244,
+      "terrain": 0.14598816220928354,
+      "building": 0.177489019000173
+    }
+  },
+  "visible 30-40 m": {
+    "voxels": 38293695,
+    "gt_occupied": 1058387,
+    "occupied_share": 0.0276386752440578,
+    "iou": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "miou": 1.0,
+    "class_iou": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    },
+    "class_recall": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    }
+  },
+  "occluded 30-40 m": {
+    "voxels": 40825665,
+    "gt_occupied": 5193077,
+    "occupied_share": 0.12720128380027612,
+    "iou": 0.0,
+    "precision": NaN,
+    "recall": 0.0,
+    "miou": 0.0,
+    "class_iou": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    },
+    "class_recall": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    }
+  },
+  "all 40+ m": {
+    "voxels": 49374720,
+    "gt_occupied": 2835371,
+    "occupied_share": 0.057425561096852804,
+    "iou": 0.18350191209545416,
+    "precision": 1.0,
+    "recall": 0.18350191209545416,
+    "miou": 0.19467901652425978,
+    "class_iou": {
+      "car": 0.19710014409221902,
+      "vegetation": 0.15704752895456753,
+      "road": 0.14654002453243445,
+      "terrain": 0.12801852608636424,
+      "building": 0.34468885895571383
+    },
+    "class_recall": {
+      "car": 0.19710014409221902,
+      "vegetation": 0.15704752895456753,
+      "road": 0.14654002453243445,
+      "terrain": 0.12801852608636424,
+      "building": 0.34468885895571383
+    }
+  },
+  "visible 40+ m": {
+    "voxels": 17547727,
+    "gt_occupied": 520296,
+    "occupied_share": 0.029650335909602425,
+    "iou": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "miou": 1.0,
+    "class_iou": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    },
+    "class_recall": {
+      "car": 1.0,
+      "vegetation": 1.0,
+      "road": 1.0,
+      "terrain": 1.0,
+      "building": 1.0
+    }
+  },
+  "occluded 40+ m": {
+    "voxels": 31826993,
+    "gt_occupied": 2315075,
+    "occupied_share": 0.07273935680948558,
+    "iou": 0.0,
+    "precision": NaN,
+    "recall": 0.0,
+    "miou": 0.0,
+    "class_iou": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    },
+    "class_recall": {
+      "car": 0.0,
+      "vegetation": 0.0,
+      "road": 0.0,
+      "terrain": 0.0,
+      "building": 0.0
+    }
+  },
+  "frames": 360
+}
