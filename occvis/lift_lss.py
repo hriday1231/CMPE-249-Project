@@ -51,6 +51,7 @@ class LSSLifter(Lifter):
         valid &= (z >= -2.2) & (z < 4.2)
         x_index = ((x + self.bev_extent) / self.bev_cell_size).long()
         y_index = ((y + self.bev_extent) / self.bev_cell_size).long()
+        valid &= (x_index >= 0) & (x_index < self.bev_size) & (y_index >= 0) & (y_index < self.bev_size)
         batch_index = torch.arange(batch_size, device=feats.device)[:, None, None, None, None]
         flat_index = batch_index * self.bev_size * self.bev_size
         flat_index = flat_index + x_index * self.bev_size + y_index
