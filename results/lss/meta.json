@@ -1,0 +1,42 @@
+{
+  "command": "scripts/train.py --root /workspace/data --lifter lss --out /workspace/runs/lss",
+  "args": {
+    "root": "/workspace/data",
+    "lifter": "lss",
+    "out": "/workspace/runs/lss",
+    "split": "train",
+    "epochs": 24,
+    "batch": 4,
+    "lr": 0.0002,
+    "image_size": 512,
+    "workers": 8,
+    "seed": 0,
+    "max_iters": 0
+  },
+  "git_commit": "5a8946d",
+  "torch": "2.8.0+cu129",
+  "cuda": "12.9",
+  "gpu": "NVIDIA A40",
+  "python": "3.12.3",
+  "train_frames": 1200,
+  "class_frequency": {
+    "other": 0.0,
+    "car": 0.00114244140625,
+    "bicycle": 0.0,
+    "motorcycle": 7.421875e-07,
+    "pedestrian": 0.0,
+    "traffic cone": 0.0,
+    "vegetation": 0.008091647135416666,
+    "road": 0.018059192708333335,
+    "terrain": 0.021367174479166667,
+    "building": 0.016480143229166667,
+    "free": 0.9348586588541666
+  },
+  "parameters": 32241376,
+  "start": "2026-11-27 19:30:32",
+  "end": "2026-11-27 19:55:08",
+  "iterations": 7200,
+  "final_loss": 0.06027641519904137,
+  "train_hours": 0.41,
+  "peak_gpu_memory_gb": 6.58
+}
