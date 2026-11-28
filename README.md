@@ -117,7 +117,7 @@ designs learn ground and almost no objects. These results show that their hidden
 from ground, and they can't say whether the same designs would infer hidden objects with more data
 or with a loss that weights rare classes. `results/tables.md` has every table, and
 `results/figures` has plots of the scores by region, depth and distance, plus one validation frame
-with the LSS model's hits and misses.
+with each model's hits and misses.
 
 ## Reproduce
 
@@ -135,7 +135,7 @@ python scripts/train.py --root DATA --lifter lss --out RUNS/lss
 python scripts/predict.py --root DATA --ckpt RUNS/lss/model.pt --out PRED/lss
 python scripts/evaluate.py --root DATA --pred PRED/lss --out results/lss
 python scripts/compare.py
-python scripts/show_frame.py --root DATA --frame scene_Town05:60 --pred LSS=PRED/lss --out results/figures/example_frame.png
+python scripts/show_frame.py --root DATA --frame scene_Town05:60 --pred LSS=PRED/lss Projection=PRED/proj --out results/figures/example_frame.png
 ```
 
 ## The September proposal
