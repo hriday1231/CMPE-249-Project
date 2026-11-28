@@ -59,9 +59,12 @@ Recall is the share of occupied voxels a model also predicts as occupied, and Io
 correctly predicted occupied voxels by every voxel that is occupied in the labels, the prediction or
 both. The mIoU averages the per-class IoU over the classes with at least 100 labeled voxels in that
 region. We also report what share of a model's correctly predicted occupied voxels fall in each
-region, which shows how much of its full-grid score comes from space the cameras see.
+region, which shows how much of its full-grid score comes from space the cameras see. Road and
+terrain usually continue behind whatever hides them, so a model can score on hidden ground without
+inferring anything about hidden objects. We also score objects alone, counting road and terrain as
+free, and report what share of each model's hits are road or terrain.
 
-## Results so far
+## Results
 
 | Region | Share of voxels | Share of occupied voxels | Share of the region that is occupied |
 |---|---|---|---|
@@ -75,9 +78,46 @@ behind something. The share the cameras see falls with distance, from 73.3 perce
 voxels within 10 m to 16.9 percent at 30 to 40 m. A reference that copies the labels wherever a
 camera sees and predicts free everywhere else scores an occupancy IoU of 30.9 and an mIoU of 31.1 on
 the full grid. That is perfect perception with no inference behind surfaces, so any model that scores
-above 30.9 on the full grid must be predicting occupied voxels the cameras can't see. The model
-results (E2 and E3) are in progress. `results/tables.md` has every table, and
-`results/figures/example_frame.png` shows one validation frame.
+above 30.9 on the full grid must be predicting occupied voxels the cameras can't see.
+
+| Model | Full-grid IoU | Visible IoU | Occluded IoU | Occluded recall | Hits in visible space | Object IoU, visible | Object IoU, occluded |
+|---|---|---|---|---|---|---|---|
+| LSS (E2) | 22.4 | 40.8 | 13.9 | 16.7 | 55.4% | 1.0 | 1.0 |
+| Projection (E3) | 22.7 | 43.1 | 13.6 | 15.9 | 56.4% | 1.5 | 1.0 |
+| Visible-only reference | 30.9 | 100.0 | 0.0 | 0.0 | 100.0% | 100.0 | 0.0 |
+
+The LSS and projection models score an occupancy IoU of 22.4 and 22.7 on the full grid, below the
+30.9 of the visible-only reference, so neither predicts enough hidden occupied voxels to make up for
+what it misses in view. Each scores about three times higher in visible space than in occluded space
+(40.8 against 13.9 for LSS and 43.1 against 13.6 for projection). Of their hits, 55.4 and 56.4
+percent are in visible space, which holds only 30.9 percent of the occupied voxels.
+
+In hidden space, the models get ground right and little else. Road and terrain make up 95.5 percent
+of the LSS model's hits and 96.4 percent of the projection model's, and 91.4 and 93.2 percent of
+their hits in occluded space. With road and terrain counted as free, both models score an object
+IoU between 1.0 and 1.5 in visible and occluded space alike, so they barely predict cars, buildings
+or vegetation anywhere. Recall behind a surface follows the class mix there. In the first meter,
+where 84.5 percent of the occupied voxels are objects, the two models recall 4.4 and 3.7 percent of
+them. At 1 to 3 m behind, where 63.5 percent are road or terrain, recall peaks at 37.6 and 36.4
+percent.
+
+Visible IoU falls with distance for both models, from 66.0 and 65.3 within 10 m to 26.0 and 29.0 at
+30 to 40 m. Occluded IoU stays between 10.0 and 17.0 at every distance up to 40 m. The two lifters
+differ far less than the two regions do. The projection model is more precise in visible space
+(82.5 against 73.1 percent), and LSS recovers slightly more hidden voxels (occluded recall 16.7
+against 15.9 percent). We trained the projection model twice with the same settings because the
+predictions from its first run were lost. The projection scores in this section come from the
+second run, and the first run's scores (in the commit history) differ from them by at most 1.7
+points. The 9.4-point gap in visible precision is well above that, and the gaps under 1 point, in
+full-grid IoU and occluded recall, may be noise.
+
+Both models were trained on 1,200 frames with plain cross-entropy and no depth supervision, and the
+labels mark buildings and cars as thin shells with free space inside. Under these conditions, both
+designs learn ground and almost no objects. These results show that their hidden-space scores come
+from ground, and they can't say whether the same designs would infer hidden objects with more data
+or with a loss that weights rare classes. `results/tables.md` has every table, and
+`results/figures` has plots of the scores by region, depth and distance, plus one validation frame
+with the LSS model's hits and misses.
 
 ## Reproduce
 

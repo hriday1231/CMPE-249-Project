@@ -74,6 +74,16 @@ def main():
     rows = [[MODELS[m], region] + [pct(r[region]["class_iou"].get(c, float("nan"))) for c in CLASSES]
             for m, r in res.items() for region in ("visible", "occluded")]
     out += ["## Table 7: IoU per class\n", table(["Model", "Region"] + CLASSES, rows), ""]
+
+    rows = [[MODELS[m], region] + [pct(r[f"objects {region}"][k]) for k in ("iou", "recall", "precision")]
+            for m, r in res.items() for region in ["visible", "occluded"] + [f"occluded {d}" for d in DEPTHS]]
+    out += ["## Table 8: Objects only, with road and terrain counted as free\n",
+            table(["Model", "Region", "IoU", "Recall", "Precision"], rows), ""]
+
+    rows = [[MODELS[m], region] + [pct(share.get(c, 0.0)) for c in CLASSES]
+            for m, r in res.items() for region, share in r["hit_share_by_class"].items()
+            if share and region != "unobserved"]
+    out += ["## Table 9: Share of each model's hits by true class\n", table(["Model", "Region"] + CLASSES, rows), ""]
     with open(os.path.join(args.results, "tables.md"), "w") as f:
         f.write("\n".join(out))
 

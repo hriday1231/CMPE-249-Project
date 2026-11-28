@@ -13,6 +13,7 @@ CELLS = ["visible"] + [f"occluded {d}" for d in DEPTH_NAMES] + ["unobserved"]
 MIN_GT = 100  # a class enters a region's mIoU only with at least this many ground-truth voxels there
 N = data.NUM_CLASSES
 F = data.FREE
+GROUND = [data.CLASSES.index("road"), data.CLASSES.index("terrain")]
 
 
 class Accumulator:
@@ -49,6 +50,14 @@ def scores(conf):
     }
 
 
+def objects_only(conf):
+    """The same scores with road and terrain counted as free, so only objects count as occupied."""
+    to = np.array([F if c in GROUND else c for c in range(N)])
+    merged = np.zeros_like(conf)
+    np.add.at(merged, (to[:, None], to[None, :]), conf)
+    return scores(merged)
+
+
 def summary(counts):
     """The numbers the report uses: whole grid, each region, each occlusion depth, and distance bands."""
     occluded = list(range(1, len(CELLS) - 1))
@@ -63,6 +72,16 @@ def summary(counts):
         out[name] = scores(counts[cells].sum((0, 1)))
     for i, name in zip(occluded, DEPTH_NAMES):
         out[f"occluded {name}"] = scores(counts[i].sum(0))
+    # Ground goes on behind whatever hides it, so a model can score on hidden road and terrain without
+    # inferring anything about hidden objects. These keys separate the two.
+    out["hit_share_by_class"] = {}
+    for name, cells in {"all": list(range(len(CELLS))), **by_region}.items():
+        conf = counts[cells].sum((0, 1))
+        out[f"objects {name}"] = objects_only(conf)
+        h = conf[:F, :F].sum(1)
+        out["hit_share_by_class"][name] = {data.CLASSES[c]: float(h[c] / max(h.sum(), 1)) for c in range(F) if h[c]}
+    for i, name in zip(occluded, DEPTH_NAMES):
+        out[f"objects occluded {name}"] = objects_only(counts[i].sum(0))
     for d, dname in enumerate(DIST_NAMES):
         out[f"all {dname}"] = scores(counts[:, d].sum(0))
         for name, cells in by_region.items():

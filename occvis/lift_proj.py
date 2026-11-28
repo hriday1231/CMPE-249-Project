@@ -1,4 +1,4 @@
-"""Projection view transform (each voxel samples the image features it projects to, as in MonoScene and SimpleBEV). Owner: Pramod Yadav."""
+"""Projection view transform, as in MonoScene and Simple-BEV. Owner: Pramod Yadav."""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
