@@ -1,0 +1,45 @@
+{
+ "frame": "scene_Town05:60",
+ "layers": {
+  "Road level": {
+   "LSS": {
+    "occupied": 21741,
+    "hits": 14611,
+    "missed": 7130,
+    "false_alarms": 1746,
+    "recall": 0.672,
+    "hits_hidden": 4850,
+    "occupied_hidden": 10347
+   },
+   "Projection": {
+    "occupied": 21741,
+    "hits": 17952,
+    "missed": 3789,
+    "false_alarms": 5435,
+    "recall": 0.8257,
+    "hits_hidden": 7093,
+    "occupied_hidden": 10347
+   }
+  },
+  "1.0 to 1.4 m": {
+   "LSS": {
+    "occupied": 1122,
+    "hits": 7,
+    "missed": 1115,
+    "false_alarms": 155,
+    "recall": 0.0062,
+    "hits_hidden": 5,
+    "occupied_hidden": 687
+   },
+   "Projection": {
+    "occupied": 1122,
+    "hits": 8,
+    "missed": 1114,
+    "false_alarms": 51,
+    "recall": 0.0071,
+    "hits_hidden": 3,
+    "occupied_hidden": 687
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "frames": 360,
+  "uniocc_mask_only_ours_at_20m_or_more": 0.9417019091174397,
+  "exposed_ground_voxels": 2438035,
+  "share_of_occluded_occupied": 0.19042190029736789,
+  "share_of_all_occupied": 0.13081518258489666,
+  "visible_share_of_occupied": 0.3085954535776956,
+  "visible_share_with_exposed_ground": 0.43941063616259224,
+  "share_at_20m_or_more": 0.9531368499631876,
+  "share_in_1_3m_band": 0.6094264438369424,
+  "share_of_occluded_ground_in_1_3m_band": 0.8150179563594914,
+  "lss": {
+    "share_of_occluded_hits": 0.5035431946965895,
+    "share_of_1_3m_hits": 0.8076585901981462,
+    "occluded_recall": 0.16744296192249314,
+    "occluded_recall_without_exposed_ground": 0.1026808877081971
+  },
+  "proj": {
+    "share_of_occluded_hits": 0.541223099718404,
+    "share_of_1_3m_hits": 0.8159536644330272,
+    "occluded_recall": 0.15892970994349676,
+    "occluded_recall_without_exposed_ground": 0.09006330546405902
+  }
+}

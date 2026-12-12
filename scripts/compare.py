@@ -2,11 +2,16 @@
 import argparse
 import json
 import os
+import sys
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from occvis import data, metrics  # noqa: E402
 
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "DejaVu Serif"], "font.size": 11,
                      "axes.edgecolor": "#52514e", "axes.labelcolor": "#0b0b0b", "xtick.color": "#52514e",
@@ -48,10 +53,18 @@ def main():
              pct(stats["occluded"]["share_of_occupied_by_distance"][d])] for d in DISTS]
     out += ["## Table 2: Share of occupied voxels the cameras see, by distance\n",
             table(["Distance", "Visible", "Occluded"], rows), ""]
-    rows = [[d, pct(stats["occluded_by_depth"][d]["share_of_occluded_occupied"]),
-             pct(stats["occluded_by_depth"][d]["occupied_rate"])] for d in DEPTHS]
+    # The labels are the same for every model, so any model's counts give the class mix behind the surface.
+    labels = np.load(os.path.join(args.results, "lss", "counts.npz"))["counts"].sum((1, 3))[:, :data.FREE]
+    rows = []
+    for d in DEPTHS:
+        occ = labels[metrics.CELLS.index(f"occluded {d}")]
+        ground = occ[metrics.GROUND].sum() / occ.sum()
+        rows.append([d, pct(stats["occluded_by_depth"][d]["share_of_occluded_occupied"]),
+                     pct(stats["occluded_by_depth"][d]["occupied_rate"]), pct(1 - ground), pct(ground),
+                     ", ".join(f"{c} {pct(occ[data.CLASSES.index(c)] / occ.sum())}" for c in CLASSES)])
     out += ["## Table 3: Occluded voxels by depth behind the first surface\n",
-            table(["Depth behind surface", "Share of occluded occupied voxels", "Occupied rate"], rows), ""]
+            table(["Depth behind surface", "Share of occluded occupied voxels", "Occupied rate", "Objects",
+                   "Road or terrain", "Occupied voxels by class"], rows), ""]
 
     rows = []
     for m, r in res.items():
@@ -84,6 +97,22 @@ def main():
             for m, r in res.items() for region, share in r["hit_share_by_class"].items()
             if share and region != "unobserved"]
     out += ["## Table 9: Share of each model's hits by true class\n", table(["Model", "Region"] + CLASSES, rows), ""]
+
+    # The visible-only reference is perfect in the visible region, so it can't show what a model's hidden
+    # predictions add. Setting a model's predictions outside the visible region to free does.
+    rows = []
+    vis = metrics.CELLS.index("visible")
+    for m in res:
+        if m == "visible_oracle":
+            continue
+        conf = np.load(os.path.join(args.results, m, "counts.npz"))["counts"].sum(1)
+        hits = conf[:, :data.FREE, :data.FREE].sum((1, 2))
+        label = conf[:, :data.FREE, :].sum()
+        pred = conf[:, :, :data.FREE].sum((1, 2))
+        rows.append([MODELS[m], pct(hits.sum() / (label + pred.sum() - hits.sum())),
+                     pct(hits[vis] / (label + pred[vis] - hits[vis]))])
+    out += ["## Table 10: Full-grid IoU with the predictions outside the visible region set to free\n",
+            table(["Model", "As predicted", "Outside the visible region set to free"], rows), ""]
     with open(os.path.join(args.results, "tables.md"), "w") as f:
         f.write("\n".join(out))
 

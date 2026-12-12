@@ -1,0 +1,21 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.11.0+cu128",
+  "frame": "scene_Town05_Opt:0",
+  "lss": {
+    "parameters": 32241376,
+    "lifter_parameters": 178672,
+    "infer_ms_per_frame": 12.2,
+    "infer_peak_gib": 0.77,
+    "train_ms_per_step_batch4": 156.0,
+    "train_peak_gib": 6.66
+  },
+  "proj": {
+    "parameters": 32325104,
+    "lifter_parameters": 262400,
+    "infer_ms_per_frame": 18.4,
+    "infer_peak_gib": 0.93,
+    "train_ms_per_step_batch4": 242.7,
+    "train_peak_gib": 6.77
+  }
+}
